@@ -4,6 +4,22 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.1.1] - 2026-11-30
+
+### 新增
+
+- **配置热加载**：改完配置不再需要重启 MCP 客户端。服务在每次工具调用前比对配置文件的
+  `mtime + size`，发现变化就重新加载，下一次调用即生效。
+  - 重载会重建已缓存的客户端（凭据在构造时固化，只换配置对象会继续连旧地址）
+  - 重载失败时**保留旧配置**并在结果首行报告具体字段错误，服务不中断
+  - 重载发生时结果首行显式标注，避免「以为改了、实际没改」
+  - 不传 `configPath` 时该功能完全不启用，行为与之前一致
+
+### 说明
+
+- 用调用前比对指纹而非 `fs.watch`：各平台事件语义不一致，编辑器原子替换会丢事件，
+  事件还可能在文件写一半时到达。
+
 ## [0.1.0] - 2026-11-24
 
 首个正式版本。此前有 `0.1.0-beta.1` 与 `0.1.0-beta.2` 两个预览版。
@@ -71,6 +87,7 @@
 
 首个预览版，发布到 npm 供早期验证。
 
+[0.1.1]: https://github.com/SkylerFee/multi-xxl-job-mcp/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/SkylerFee/multi-xxl-job-mcp/compare/v0.1.0-beta.2...v0.1.0
 [0.1.0-beta.2]: https://github.com/SkylerFee/multi-xxl-job-mcp/compare/v0.1.0-beta.1...v0.1.0-beta.2
 [0.1.0-beta.1]: https://github.com/SkylerFee/multi-xxl-job-mcp/releases/tag/v0.1.0-beta.1
