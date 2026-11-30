@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node.js >= 26](https://img.shields.io/badge/node-%3E%3D26-green.svg)](https://nodejs.org/)
 [![npm](https://img.shields.io/npm/v/@skylerfee/multi-xxl-job-mcp.svg)](https://www.npmjs.com/package/@skylerfee/multi-xxl-job-mcp)
+[![npm downloads](https://img.shields.io/npm/dm/@skylerfee/multi-xxl-job-mcp.svg)](https://www.npmjs.com/package/@skylerfee/multi-xxl-job-mcp)
 
 MCP Server for [XXL-JOB](https://github.com/xuxueli/xxl-job) Admin — lets AI assistants manage XXL-JOB scheduled tasks directly over the Model Context Protocol.
 
